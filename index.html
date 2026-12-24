@@ -7,6 +7,7 @@
   <script>window.SU_BASE = "./";</script>
   <link rel="icon" type="image/png" href="./img/ic_su_logo.png" />
   <link rel="stylesheet" href="./style.css?v=19" />
+  <script async defer src="./altcha.min.js" type="module"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -32,6 +33,30 @@
   </div>
 
   <div id="toast-host" class="toast-host"></div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (globalThis.$altcha && globalThis.$altcha.i18n) {
+        globalThis.$altcha.i18n.set("ru", {
+          label: "Я не робот",
+          verifying: "Проверка...",
+          verified: "Готово",
+          error: "Ошибка проверки",
+          expired: "Время истекло, нажмите снова",
+          waitAlert: "Идёт проверка, подождите..."
+        });
+      }
+    });
+
+    window.SU_CAPTCHA_HTML = `
+      <altcha-widget
+        challenge="/api/captcha/challenge"
+        configuration='{"hideFooter":true,"hideLogo":true}'
+        language="ru"
+        name="altcha"
+      ></altcha-widget>
+    `;
+  </script>
 
   <script src="./config.js?v=19"></script>
   <script src="./sound.js?v=19"></script>
